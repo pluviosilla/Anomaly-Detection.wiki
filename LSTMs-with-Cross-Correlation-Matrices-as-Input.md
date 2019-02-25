@@ -1,16 +1,16 @@
-The Code
+# The Code
 
 I can’t get the most recent version of the notebook to render on Github, so I uploaded it to the TORGI jupyterhub here.
 
 
-The Model
+# The Model
 
 First, a quick review of the model I’m using. We want to capture time structure in 106 partially correlated phone signals without knowing exactly which signals are correlated or exactly when they are correlated. Here’s how I tackle the problem: 
 
 * Cross correlation matrix (CCM): To locate and measure correlation at any particular moment in time, I look ahead 100 time stamps and take the cross correlation matrix of all 106 signals. I then flatten the CCM, append it to the signal values and repeat the process for each time stamp.
 * LSTM: I then shape the data for input to an LSTM. This involves yet another look ahead, but this time, I’m collecting the next 100 CCMs. Thus I create a moving window of 100 CCMs (concatenated with signals) and pass these windows into the LSTM instructing the LSTM to treat the CCMs within the window as a “time sequence”.
 
-Memory Problems with this Model 
+## Memory Problems with this Model 
 
 This model ought to be able to capture a lot of time structure, but its downside is that it is extremely greedy for memory resource. For example, if I take 5,000 records from the TORGI dataset on one of the days where jamming occurred, then for each record, I get:
 
@@ -23,13 +23,13 @@ For 5,000 records, I get a 20GB file.
 
 This is why I’ve devoted more time in the last 2 weeks to wrestling with memory management problems than any other aspect of the project. Without the proper precautions, memory errors occur constantly, the jupyter kernel dies and in PyCharm one gets SIGKILL 9 exceptions.
 
-Solution to memory problems:
+## Solution to memory problems
 
 * Alternatives to Pickle: First step was to abandon Pickle in favor of alternative data storage tools. Pickle recognizes almost any python data structure, and that is hugely convenient if you need to store 3D lists that are shaped just right for serve as input to a Keras LSTM. But Pickle cannot handle really huge files. Initially, I tried and abandoned HDF5, because it couldn’t handle arrays with more than 2,000 columns (mine have over 10,000). Then I tried Dill and PyArrow. In the end, I came back around to HDF5 when I discovered that you can get around the column limitation by used fixed-size arrays and the HDF5 dataset and chunking features. 
 * Data generators: Huge files simply won’t fit in memory, so in addition to finding the right storage tool, I needed to find a way to feed input into Keras without loading all of it at once. Fortunately, Keras allows you to use a python data generator in place of a file as input. I wrote a data generator that reads data from an HDF5 dataset in batch-size chunks and supplies them to the Keras LSTM.
 * Bad information on internet: None of the Keras data generator examples I found on the internet were working for me. I was starting to wonder if this feature worked at all. 3 undocumented tricks finally gave me good results: (1) encase the for loop with the usual yield statement in another outer while True loop, to ensure that the generator loops indefinitely. (2) close and reopen the HDF5 dataset at the top of the while loop, and most critically of all (3) set the max queue size of Keras fit_generator() to 1!!!
 
-Work flow
+# Work flow
 
 Here’s a summary of the work flow required to build the LSTM model described above:
 1.	Extract Data on TORGI
@@ -57,35 +57,23 @@ Here’s a summary of the work flow required to build the LSTM model described a
 7.	Store LSTM-Ready Data in HDF5 for Use by Data Generators
 8.	Create Data Generator that can feed chunks of the 20GB file into Keras, batch by batch
 9.	Define various LSTM models
-Results:
 
+# Results
 
 Here are the configurations I have attempted so far:
 
-Data: Sampled Data at Every 12 Timestamps 
+* Data: Sampled Data at Every 12 Timestamps 
 ML Classifier: LSTM, 100 Epochs
-
- 
-
-
-
-Data: First 5,000 Records on Day Where Jamming Occurred
+* Data: First 5,000 Records on Day Where Jamming Occurred
 ML Classifier: LSTM, 100 Epochs
-
- 
-
-
-
-Data: Sampled Data at Every 12 Timestamps 
+* Data: Sampled Data at Every 12 Timestamps 
 ML Classifier: Stacked LSTM, 10 Epochs
 
- 
-
-Conclusions
+# Conclusions
 
 Stacked LSTMs give better results with only 10 epochs of training than the single LSTM does with 100 epochs of training. The stacked LSTM transmits state across batches. This might allow it to capture more time structure.
 
-Concerns
+## Concerns
 
 I am concerned that the dataset might be imbalanced in favor of data recorded when jamming was present (i.e. Attack = True). If that is the case we need a metric that measures specificity as well as sensitivity. 
 
@@ -95,13 +83,13 @@ I’ve spent so much time dealing with memory problems I haven’t been able to 
 
 NOTE to anyone bothering to read this: please feel free to offer criticism of my metrics.
 
-Future work
+## Future work
 
 I sense that the devil is in the details. Any of the following might bear fruit:
-•	Checking the dataset for imbalance and discussing the implications of that as a team
-•	Trying different optimizers
-•	Discussing why my model does not produce consistent ROC-AUC measures.
-•	Looking at the data to determine whether we are choosing the right time stamps to train on and the right time stamps to test on. Discuss this as a team. 
+* Checking the dataset for imbalance and discussing the implications of that as a team
+* Trying different optimizers
+* Discussing why my model does not produce consistent ROC-AUC measures.
+* Looking at the data to determine whether we are choosing the right time stamps to train on and the right time stamps to test on. Discuss this as a team. 
 
 Using CCM data with Hao’s model
 
