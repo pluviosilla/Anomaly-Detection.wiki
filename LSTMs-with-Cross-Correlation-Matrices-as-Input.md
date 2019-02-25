@@ -64,10 +64,18 @@ Here are the configurations I have attempted so far:
 
 * Data: Sampled Data at Every 12 Timestamps 
 ML Classifier: LSTM, 100 Epochs
+
+![Sample Rate, Every 12 Steps, 100 Epochs](https://github.com/pluviosilla/Anomaly-Detection/blob/master/images/Step%2012%20100%20Epochs.png)
+
 * Data: First 5,000 Records on Day Where Jamming Occurred
-ML Classifier: LSTM, 100 Epochs
+ML Classifier: LSTM, 100 Epochs 
+
+![First 5,000 Records, 100 Epochs](https://github.com/pluviosilla/Anomaly-Detection/blob/master/images/First%205000%20Records%20100%20Epochs.png)
+
 * Data: Sampled Data at Every 12 Timestamps 
-ML Classifier: Stacked LSTM, 10 Epochs
+ML Classifier: Stacked LSTM, 10 Epochs 
+
+![Stacked LSTM, 10 Epochs](https://github.com/pluviosilla/Anomaly-Detection/blob/master/images/Step%2012%2C%20Stacked%20LSTM%2C%2010%20Epochs.png)
 
 # Conclusions
 
