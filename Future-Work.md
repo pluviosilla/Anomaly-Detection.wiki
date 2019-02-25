@@ -1,0 +1,6 @@
+
+# Questions for the Space Officer
+
+* **Feature Pruning**: Can the space officer offer us some insight concerning which features we should be wary of? For example, is it possible that some of the position data might tip off the ML algorithm that jamming is present simply because it can figure out where the jamming is coming from (geographically)? If so, we should remove those features, because we obviously would not have foreknowledge about the physical location of a jamming signal.
+* **Ground Truth about Jamming and Non-Jamming Contexts**: Can the space officer help us understand better how the data on days with jamming ought to differ from the data on non-jamming days? How do we establish the ground truth about what the data should look like on a non-jamming day in order to prevent the ML algo from "cheating".
+* **Data Imbalance**: On jamming days, there are appear to be many more data points with Attack=True than there are with Attack=False, suggesting an imbalance between the two. However, I fear that standard techniques for addressing data imbalance probably won't work with time series data. Can the space officer could speak to that concern and offer suggestions about how to handle the imbalance? 
