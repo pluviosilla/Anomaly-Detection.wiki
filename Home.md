@@ -9,7 +9,7 @@
 
 ### GAD Purpose
 
-Develop tools and methodologies that can detect EMI (jamming/spoofing) on GPS/GNSS frequencies captured by sensors available on the Pixel 2 phones using emerging Open Geospatial Consortium standards that are of interest to USSOCOM stakeholders.
+Develop tools and methodologies that can detect EMI (jamming/spoofing) on GPS/GNSS frequencies captured by sensors available with Pixel 2 phones using emerging Open Geospatial Consortium standards that are of interest to USSOCOM stakeholders.
 
 ### Methodology
 
