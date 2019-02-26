@@ -1,6 +1,6 @@
 # Welcome to the GAD (GPS Anomaly Detection) wiki!
 
-## Table of Conents
+## Table of Contents
 
 * [Models](https://github.com/pluviosilla/Anomaly-Detection/wiki/Models) 
 * [Future Work](https://github.com/pluviosilla/Anomaly-Detection/wiki/Future-Work)
