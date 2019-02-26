@@ -11,7 +11,7 @@ Welcome to the GAD (GPS Anomaly Detection) wiki!
 
 Develop tools and methodologies that help the warfighter identify zones where GPS signals have not been compromised by jamming activity. 
 
-### Methodology*
+### Methodology
 
 * Determine patterns that indicate jamming by means of exploratory data analysis (EDA).
 * Understand each parameter in the dataset thoroughly and how it relates to the other parameters.
@@ -22,7 +22,7 @@ Develop tools and methodologies that help the warfighter identify zones where GP
 
 Jamming can provoke a fall in AGC & CN0 levels as the operational amplifier that regulates signal strength attempts to compensate in the presence of signal power surge. Thus a drop in AGC or CN0 may signify the presence of jamming. However, the AGC in any particular phone can vary for other reasons, such as obstacles that temporarily obstruct the reception of GPS signals. This suggests that a more reliable indicator of jamming would be the group behavior of clusters of phones. Clusters of phones in proximity to one another tend to have AGC & CN0 levels that track one another fairly closely albeit with a lag or phase difference.
 
-### Challenges in Using AGC & CN0 as a Metric
+#### Challenges in Using AGC & CN0 as a Metric
 
 How to measure the synchronicity of AGC levels in clusters of phones, given that:
 * They may be out of phase
