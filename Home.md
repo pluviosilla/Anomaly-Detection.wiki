@@ -1,4 +1,4 @@
-Welcome to the GAD (GPS Anomaly Detection) wiki!
+# Welcome to the GAD (GPS Anomaly Detection) wiki!
 
 ## Table of Conents
 
