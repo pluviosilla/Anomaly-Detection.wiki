@@ -15,7 +15,7 @@ Develop tools and methodologies that can detect EMI (jamming/spoofing) on GPS/GN
 
 * Determine patterns that indicate jamming by means of exploratory data analysis (EDA).
 * Understand each parameter in the dataset thoroughly and how it relates to the other parameters.
-* Identify outliers 
+* Prepare data properly, serializing data from diverse sources, identifying outliers and addressing the problem of imbalanced labels
 * Examine the “gray areas”, i.e. subsets that show jamming activity (Attack = True) but which don’t coincide with a typical jamming profile (for example, low AGC inputs and high CN0 inputs) 
 
 #### Special Attention to AGC & CN0 Signals
