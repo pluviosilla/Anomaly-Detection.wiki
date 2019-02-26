@@ -9,8 +9,7 @@ Welcome to the GAD (GPS Anomaly Detection) wiki!
 
 ### GAD Purpose
 
-Develop tools and methodologies that help the warfighter identify zones where GPS signals have not been compromised by jamming activity. 
-
+Develop tools and methodologies that can detect EMI (jamming/spoofing) on GPS/GNSS frequencies captured by sensors available on the Pixel 2 phones using emerging Open Geospatial Consortium standards that are of interest to USSOCOM stakeholders.
 
 ### Methodology
 
