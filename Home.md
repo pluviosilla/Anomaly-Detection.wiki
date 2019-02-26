@@ -21,7 +21,7 @@ Develop tools and methodologies that can detect EMI (jamming/spoofing) on GPS/GN
 
 #### Special Attention to AGC & CN0 Signals
 
-Jamming can provoke a fall in AGC & CN0 levels as the operational amplifier that regulates signal strength attempts to compensate in the presence of signal power surge. Thus a drop in AGC or CN0 may signify the presence of jamming. However, the AGC in any particular phone can vary for other reasons, such as trees, buildings or other obstacles that temporarily obstruct the reception of GPS signals. This suggests that a more reliable indicator of jamming would be the group behavior of clusters of phones. Clusters of phones in proximity to one another tend to have AGC & CN0 levels that track one another fairly closely albeit with a lag or phase difference.
+Jamming can provoke a fall in AGC & CN0 levels as the operational amplifier that regulates signal strength attempts to compensate in the presence of a signal power surge. Thus a drop in AGC or CN0 may signify the presence of jamming. However, the AGC in any particular phone can vary for other reasons, such as trees, buildings or other obstacles that temporarily obstruct the reception of GPS signals. This suggests that a more reliable indicator of jamming would be the group behavior of clusters of phones. Clusters of phones in proximity to one another tend to have AGC & CN0 levels that track one another fairly closely albeit with a lag or phase difference.
 
 #### Challenges in Using AGC & CN0 as a Metric
 
