@@ -11,6 +11,7 @@ Welcome to the GAD (GPS Anomaly Detection) wiki!
 
 Develop tools and methodologies that help the warfighter identify zones where GPS signals have not been compromised by jamming activity. 
 
+
 ### Methodology
 
 * Determine patterns that indicate jamming by means of exploratory data analysis (EDA).
