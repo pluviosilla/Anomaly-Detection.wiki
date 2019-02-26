@@ -27,6 +27,6 @@ Jamming can provoke a fall in AGC & CN0 levels as the operational amplifier that
 
 How to measure the synchronicity of AGC levels in clusters of phones, given that:
 * They may be out of phase
-* AGC levels do not have fixed thresholds we can use to measure anomalies, and so we may want to count both small and large drops in AGC provided these changes occur in multiple phones
+* AGC levels do not have fixed thresholds we can use to measure anomalies, and so we may want to count both small and large drops in AGC provided these changes occur in tandem in multiple phones
 
 
